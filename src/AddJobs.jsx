@@ -3,73 +3,52 @@ import { db } from "./firebase.config";
 
 export default function AddJobs() {
 
-    const addJobsToFirebase = async () => {
+  const addJobsToFirebase = async () => {
 
-        const jobs = [
-            {
-                title: "Frontend Developer",
-                company: "Google",
-                experience: "Junior Level",
-                job_link: "https://careers.google.com",
-                location: "Remote",
-                postedOn: Timestamp.fromDate(new Date()),
-                skills: ["React", "Javascript", "Tailwind"],
-                type: "Full Time"
-            },
+    const titles = ["Frontend Developer", "Backend Developer", "Ios Developer", "Android Developer"];
+    const companies = ["Google", "Microsoft", "Apple", "Amazon", "Netflix"];
+    const locations = ["Remote", "Hybrid", "In-office"];
+    const types = ["Full Time", "Part Time", "Contract"];
+    const experienceLevels = ["Fresher", "Junior Level", "Mid Level", "Senior Level"];
 
-            {
-                title: "Backend Developer",
-                company: "Microsoft",
-                experience: "Mid Level",
-                job_link: "https://careers.microsoft.com",
-                location: "Hybrid",
-                postedOn: Timestamp.fromDate(new Date()),
-                skills: ["Node.js", "MongoDB", "Express"],
-                type: "Part Time"
-            },
+    const skillsList = [
+      ["React", "Javascript", "Tailwind"],
+      ["Node.js", "MongoDB", "Express"],
+      ["SwiftUI", "UIKit"],
+      ["Kotlin", "Firebase"],
+      ["Python", "Django"]
+    ];
 
-            {
-                title: "Ios Developer",
-                company: "Apple",
-                experience: "Mid Level",
-                job_link: "https://jobs.apple.com/en-in",
-                location: "Remote",
-                postedOn: Timestamp.fromDate(new Date()),
-                skills: ["SwiftUI", "UIKit", "Core Data"],
-                type: "Full Time"
-            },
+    try {
+      for (let i = 0; i < 20; i++) {
 
-            {
-                title: "Android Developer",
-                company: "Amazon",
-                experience: "Senior Level",
-                job_link: "https://amazon.jobs",
-                location: "In-office",
-                postedOn: Timestamp.fromDate(new Date()),
-                skills: ["Kotlin", "Jetpack", "Firebase"],
-                type: "Contract"
-            }
-        ];
+        const job = {
+          title: titles[Math.floor(Math.random() * titles.length)],
+          company: companies[Math.floor(Math.random() * companies.length)],
+          experience: experienceLevels[Math.floor(Math.random() * experienceLevels.length)],
+          job_link: "https://example.com",
+          location: locations[Math.floor(Math.random() * locations.length)],
+          postedOn: Timestamp.fromDate(new Date()),
+          skills: skillsList[Math.floor(Math.random() * skillsList.length)],
+          type: types[Math.floor(Math.random() * types.length)]
+        };
 
-        try {
+        await addDoc(collection(db, "jobs"), job);
+      }
 
-            for (let job of jobs) {
-                await addDoc(collection(db, "jobs"), job);
-            }
+      alert("🔥 30 Jobs Added Successfully");
 
-            alert("Jobs Added Successfully");
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
-        } catch (error) {
-            console.log(error);
-        }
-    };
-
-    return (
-        <button
-            onClick={addJobsToFirebase}
-            className="bg-green-500 text-white px-6 py-3 rounded-md"
-        >
-            Add Dummy Jobs
-        </button>
-    );
+  return (
+    <button
+      onClick={addJobsToFirebase}
+      className="bg-green-500 text-white px-6 py-3 rounded-md"
+    >
+      Add Bulk Jobs
+    </button>
+  );
 }
